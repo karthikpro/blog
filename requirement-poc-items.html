@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requirement POC Items</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1c1f24; --muted: #646b76; --line: #e3e6ea;
+    --accent: #3b5bdb; --chip: #eef1f5; --moe: #b35c00; --moe-bg: #fff2e0; --dup: #8a8f98;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131519; --card: #1c1f25; --text: #e6e8eb; --muted: #9aa1ab; --line: #2c3038;
+      --accent: #8ea4ff; --chip: #262a32; --moe: #ffb35c; --moe-bg: #3a2a14; --dup: #7a808a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg);
+    border-bottom: 1px solid var(--line); padding: 14px 16px 10px; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 2px; }
+  .sub { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  input[type=search] { flex: 1 1 240px; padding: 8px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--card); color: var(--text); font: inherit; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  nav a { text-decoration: none; color: var(--text); background: var(--chip);
+    padding: 3px 10px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; }
+  nav a b { color: var(--muted); font-weight: 600; margin-left: 4px; }
+  main { padding: 16px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    margin: 0 0 16px; scroll-margin-top: 140px; }
+  section > h2 { margin: 0; padding: 12px 14px; font-size: 15px; display: flex;
+    align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+  section > h2 .count { color: var(--muted); font-weight: 500; font-size: 13px; }
+  section > h2 .spacer { flex: 1; }
+  .desc { color: var(--muted); font-size: 12.5px; padding: 8px 14px 0; margin: 0; }
+  button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--chip); color: var(--text); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  ul { list-style: none; margin: 0; padding: 6px 0; }
+  li { padding: 7px 14px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
+  li + li { border-top: 1px solid var(--line); }
+  li a.t { color: var(--text); text-decoration: none; font-weight: 550; }
+  li a.t:hover { color: var(--accent); text-decoration: underline; }
+  li .u { grid-column: 1 / -1; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+  li .note { grid-column: 1 / -1; color: var(--muted); font-size: 12px; font-style: italic; }
+  .tags { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--muted); white-space: nowrap; }
+  .tag.moe { background: var(--moe-bg); color: var(--moe); font-weight: 600; }
+  .hidden { display: none !important; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 16px 24px; }
+  .tbl { overflow-x: auto; padding: 4px 0 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 820px; }
+  th, td { text-align: left; padding: 7px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; }
+  td a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+  td a:hover { text-decoration: underline; }
+  tr.sub td { background: var(--chip); font-weight: 600; font-size: 12px; }
+  .fit { font-weight: 600; white-space: nowrap; }
+  .fit.yes { color: #2b8a3e; } .fit.maybe { color: #b35c00; } .fit.no { color: #c92a2a; }
+  @media (prefers-color-scheme: dark) { .fit.yes { color: #69db7c; } .fit.maybe { color: #ffb35c; } .fit.no { color: #ff8787; } }
+  .h4 { padding: 10px 14px 0; margin: 0; font-size: 13px; }
+  @media (max-width: 600px) { li { grid-template-columns: 1fr; } .tags { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Requirement POC Items</h1>
+  <p class="sub" id="summary"></p>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Filter by title, URL or tag…">
+    <button id="copyAll">Copy all URLs</button>
+  </div>
+  <nav id="nav"></nav>
+</div></header>
+
+<main class="wrap" id="main">
+<section id="rtx5080">
+  <h2>Shortlist for RTX 5080 (16 GB): fast + open weights <span class="count">11</span></h2>
+  <p class="desc">Rules: open weights on Hugging Face, no model over 40B parameters, and it must run on one 16 GB RTX 5080 (Blackwell, so FP8/NVFP4 kernels work).
+    Sizes and VRAM come from the model cards; "est." marks my own estimate. None of these has been tested on a 5080 yet.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Model</th><th>What it does</th><th>Params</th><th>Weights &amp; size</th><th>VRAM (from card)</th><th>16 GB fit</th><th>Speed (card)</th><th>License</th></tr></thead>
+    <tbody>
+      <tr class="sub"><td colspan="8">Video generation</td></tr>
+      <tr><td>FastFrames-S (Apple)</td><td>Real-time text-to-video, 480p, 81 frames</td><td>1.3B (Wan2.1-T2V-1.3B base)</td>
+        <td><a href="https://huggingface.co/apple/FastFrames-S" target="_blank" rel="noopener">apple/FastFrames-S</a><br>size not listed</td>
+        <td>not stated; CUDA 12.8, Linux</td><td class="fit yes">Yes (small)</td><td>36 ms/frame on 1× B200</td><td>apple-amlr; code: Apple Sample Code</td></tr>
+      <tr><td>FastFrames-L (Apple)</td><td>Larger version of FastFrames-S, same 480p text-to-video</td><td>14B</td>
+        <td><a href="https://huggingface.co/apple/FastFrames-L" target="_blank" rel="noopener">apple/FastFrames-L</a><br>bf16 ~28 GB (est.)</td>
+        <td>not stated; benchmarks use 8 GPUs</td><td class="fit no">No as-is; needs FP8/quant + offload</td><td>158 ms/frame on 1× B200; 45 ms on 8×</td><td>apple-amlr; code: Apple Sample Code</td></tr>
+
+      <tr class="sub"><td colspan="8">Image generation</td></tr>
+      <tr><td>NitroFusion2</td><td>1–2 step text-to-image (+ ControlNet)</td><td>6B (Z-Image-Turbo base)</td>
+        <td><a href="https://huggingface.co/ChenDY/NitroFusion2" target="_blank" rel="noopener">ChenDY/NitroFusion2</a><br>bf16 12.3 GB · GGUF Q8 7.2 GB · Q4_K_M 5.1 GB</td>
+        <td>not stated; example uses CPU offload</td><td class="fit yes">Yes (Q8 or offload)</td><td>1–2 steps; no timing given</td><td>Apache-2.0</td></tr>
+      <tr><td>ReDiverse</td><td>Adapters that restore output variety in few-step models (no speed-up itself)</td><td>LoRA adapters; size not stated</td>
+        <td><a href="https://huggingface.co/ReDiverse" target="_blank" rel="noopener">huggingface.co/ReDiverse</a> (SDXL, SD3, Wan 2.1, MiniMax-H3, Krea 2)<br><a href="https://github.com/H-furkan/rediverse" target="_blank" rel="noopener">code</a></td>
+        <td>same as the base model it's applied to</td><td class="fit yes">Yes with SDXL / SD3 / Wan 2.1 1.3B</td><td>no speed claims</td><td>not stated</td></tr>
+      <tr><td>pjit-21k (Linum)</td><td>Pixel-space text-to-image, ~1 MP, trained for $21K (research release; can't render text)</td><td>2.18B DiT + Qwen3.5-4B text encoder</td>
+        <td><a href="https://huggingface.co/Linum-AI/pjit-21k" target="_blank" rel="noopener">Linum-AI/pjit-21k</a> · <a href="https://github.com/Linum-AI/pjit-21k" target="_blank" rel="noopener">code</a><br>fp32 8.7 GB (~4.4 GB bf16, est.) + text encoder ~8 GB bf16 (est.)</td>
+        <td>not stated</td><td class="fit yes">Yes in bf16 (~13 GB est.) or with encoder offload</td><td>50 Euler steps; no timing given</td><td>Apache-2.0</td></tr>
+
+      <tr class="sub"><td colspan="8">Upscalers</td></tr>
+      <tr><td>ComfyUI-Steppe</td><td>1-step latent 2×/4× upscale; video 2× res + 2× fps (Wan 2.1 / Qwen-Image / FLUX.2 latents)</td><td>222M / 19.5M</td>
+        <td><a href="https://huggingface.co/TensorForger/Steppe-Wan2.1" target="_blank" rel="noopener">Steppe-Wan2.1</a>, <a href="https://huggingface.co/TensorForger/Steppe-Flux.2" target="_blank" rel="noopener">Steppe-Flux.2</a><br>445 MB / 39 MB</td>
+        <td>4.9 GB peak (RTX 5090); 9 GB for 81-frame video</td><td class="fit yes">Yes</td><td>~45–180 ms per 1024 px image; 81 frames in 3.5 s</td><td>MIT</td></tr>
+      <tr><td>Kandinsky Image SR 2.0</td><td>Image SR ×1 / ×2 / ×4</td><td>4B</td>
+        <td><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0" target="_blank" rel="noopener">bf16</a> 8.1 GB · <a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF" target="_blank" rel="noopener">GGUF Q8</a> 4.4 GB</td>
+        <td>9.35 GiB peak (bf16, ×4) · 5.92 GiB (Q8)</td><td class="fit yes">Yes</td><td>0.17 s ×1, 4 s ×4 at 1024 px (H100)</td><td>MIT</td></tr>
+      <tr><td>RelayVSR</td><td>Streaming real-world video SR to 1080p</td><td>~5B (Wan2.2-TI2V-5B base) + small model</td>
+        <td><a href="https://huggingface.co/kopper/RelayVSR" target="_blank" rel="noopener">kopper/RelayVSR</a><br>10.2 GB</td>
+        <td>13.8 GB peak at 1080p (A100)</td><td class="fit maybe">Tight (13.8 of 16 GB)</td><td>29 FPS at 1080p (A100)</td><td>Apache-2.0</td></tr>
+      <tr><td>Kandinsky 6.0 Video SR 2.0</td><td>Video SR ×2 / ×4, 2 steps</td><td>~6.8B total (1.4B transformer)</td>
+        <td><a href="https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers" target="_blank" rel="noopener">distilled2steps-Diffusers</a><br>17.5 GB repo</td>
+        <td>not stated; example uses CPU offload</td><td class="fit maybe">Probably, with offload</td><td>5 s clip ×2 in 41 s (H100)</td><td>MIT</td></tr>
+
+      <tr class="sub"><td colspan="8">MoE models</td></tr>
+      <tr><td>Clover-35B-A3B-Preview</td><td>MoE diffusion language model (text, thinking mode)</td><td>35B total / 3B active</td>
+        <td><a href="https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview" target="_blank" rel="noopener">Diffuspace/Clover-35B-A3B-Preview</a><br>bf16 ~70 GB (est.)</td>
+        <td>blog: ran INT4 on a 16 GB RTX 5070 Ti</td><td class="fit yes">Yes at INT4</td><td>101.8 tok/s on the 16 GB card</td><td>Apache-2.0</td></tr>
+      <tr><td>Ling-3.2-air (inclusionAI)</td><td>Hybrid-linear MoE vision-language model (image + video in, text out)</td><td>124B total / 5.5B active (512 experts, 8 active)</td>
+        <td><a href="https://huggingface.co/inclusionAI/Ling-3.2-air" target="_blank" rel="noopener">inclusionAI/Ling-3.2-air</a><br>bf16 ~250 GB (est.) · 4-bit ~70 GB (est.)</td>
+        <td>card: 4× 141 GB GPUs for 256K context</td><td class="fit no">No on GPU alone; needs ~70 GB+ system RAM for expert offload (est.)</td><td>not stated</td><td>MIT</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="h4">Removed from the shortlist</p>
+  <ul>
+    <li><span class="t">MPEG-Diffusion</span><span class="note">No weights. The page says code is "soon".</span></li>
+    <li><span class="t">Nemotron-3.5-Transcribe-30B-A4B</span><span class="note">34B total / 4.3B active MoE speech-to-text. NVFP4 is ~18–20 GB (est.) and the smallest GPU on the card is an RTX 5090.</span></li>
+    <li><span class="t">pi-H3, FastH3 Omni, Open-H3-Regenerate-2K, P-Image-OSS</span><span class="note">All built on MiniMax H3 (33B transformer + Qwen3-VL-32B text encoder). Smallest recipes need a 32 GB RTX 5090 (FastH3 Omni), 21 GB (P-Image-OSS 4-bit) or ~150 GB (Open-H3). The MiniMax H3 license also excludes the EU, UK, South Korea and US without a separate deal.</span></li>
+    <li><span class="t">Ling 3.2 Flash, ERNIE 5.5 Flash Preview / Base</span><span class="note">560B and 280B MoE. Far over 40B; Ling 3.2 Flash and the ERNIE Preview have no open weights yet.</span></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap">
+  Source: open tabs in Brave (Default profile), read on 29 Nov 2026. Items are grouped by their page titles, not by testing them.
+  <b>MoE</b> = the name shows it (e.g. 30B-A4B). <b>MoE?</b> = a model family usually built as MoE; check the model card.
+</footer>
+
+<script>
+const GROUPS = [
+  { id: "tts", name: "TTS / Voice / Speech", desc: "Text-to-speech, voice cloning, full-duplex voice agents, speech recognition.", items: [
+    ["Live 3: Full-Duplex Real-Time Voice Model (Fish Audio)", "https://fish.audio/live3/", ["full-duplex"]],
+    ["ZONOS3-Mini (Zyphra)", "https://www.zyphra.com/our-work/zonos3-mini?from=%2Fmodels%2Fzonos3-mini", ["TTS"]],
+    ["sophon-realtime: open full-duplex voice models (GitHub)", "https://github.com/adventists-ai/sophon-realtime", ["full-duplex", "voice cloning", "Apache-2.0"]],
+    ["Underdog Bark 3.0", "https://underdog.ai/bark", ["TTS"]],
+    ["Ming-3.0-tts", "https://nomorecoding.github.io/Ming-3.0-tts/", ["TTS"]],
+    ["Audio8-TTS-Realistic-Air 0.6B: listening demo", "https://edge0-ai.github.io/Audio8_TTS/realistic-0.6b/", ["TTS", "0.6B"]],
+    ["Paradee 1.2: expanding to additional voices", "https://www.sahilmahendrakar.com/writings/paradee-1-2", ["voices"]],
+    ["NVIDIA Nemotron-3.5-Transcribe-30B-A4B (HF)", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B", ["ASR", "MoE"]],
+  ]},
+  { id: "image", name: "Image Generation / Editing", desc: "Text-to-image, image editing, vector art, background removal, super-resolution.", items: [
+    ["P-Image-OSS: turning a video model into an open image model (Pruna AI)", "https://www.pruna.ai/blog/p-image-oss-launch", ["T2I", "open"]],
+    ["Training a text-to-image model for $21K (Linum)", "https://www.linum.ai/field-notes/pjit-21k", ["T2I", "training"]],
+    ["NitroFusion2: adversarial loss on the text stream of MM-DiTs", "https://chendaryen.github.io/NitroFusion2.github.io/", ["T2I", "few-step"]],
+    ["briaai/Fibo-2.0-dev (HF)", "https://huggingface.co/briaai/Fibo-2.0-dev", ["T2I"]],
+    ["inclusionAI/Ming-Image-0.2-Design (HF)", "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design", ["design"]],
+    ["Ideogram 4.6: image editing model and API, up to 4K", "https://ideogram.ai/models/4.6/", ["editing", "API"]],
+    ["Ideogram AI Vector Generator (SVG)", "https://ideogram.ai/models/vector/", ["SVG", "API"]],
+    ["Kling Image 4.0", "https://kling.ai/release-note/release-notes/Kling_Image_4", ["T2I", "API"]],
+    ["Open Vision Banana", "https://openvisionbanana.github.io/", ["editing"]],
+    ["briaai/RMBG-3.0: background removal (HF)", "https://huggingface.co/briaai/RMBG-3.0", ["bg removal"]],
+    ["Kandinsky Image Super-Resolution 2.0 (GitHub)", "https://github.com/kandinskylab/kandinsky-image-sr", ["super-res"]],
+    ["ComfyUI-Steppe: latent 2×/4× image & video upscaler (GitHub)", "https://github.com/tensorforger/ComfyUI-Steppe", ["upscale", "ComfyUI", "also video"]],
+    ["Steppe benchmark plot", "https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe/benchmark_plot.png", ["image"], "Chart from the Steppe repo"],
+    ["ReDiverse: diversity-preserving distillation", "https://rediverse-distillation.github.io/rediverse-distillation/", ["distillation", "research"]],
+    ["Scaling Transformer Energy-based Models for High Quality Image Synthesis (arXiv)", "https://arxiv.org/html/2610.31889v1", ["research"]],
+  ]},
+  { id: "3d", name: "3D / 4D Generation & Reconstruction", desc: "Image-to-3D, scene generation, Gaussian splats, reconstruction, depth, 3D assets.", items: [
+    ["Hi3D 1.0 open source: production-ready image-to-3D", "https://www.hi3d.ai/hi3d-1-0-open-source", ["image-to-3D", "open"]],
+    ["SplatAnything", "https://zju3dv.github.io/SplatAnything/", ["Gaussian splats"]],
+    ["Reshoot 4D: reshoot any video in 4D", "https://itsmetamike.github.io/reshoot-4d/", ["4D", "video"]],
+    ["HairDeck: animation-ready stylized hair cards from one image", "https://hyzcluster.github.io/HairDeck/", ["assets"]],
+    ["LucidLyra: feed-forward generative 3D scene reconstruction (NVIDIA)", "https://research.nvidia.com/labs/sil/projects/lucidlyra/", ["scene"]],
+    ["CoLa3D: composable latent 3D decomposition (NeurIPS 2026)", "https://master-cai.github.io/CoLa3D/", ["decomposition"]],
+    ["VoxLution: evolving voxels for 3D scene generation", "https://daoyig.github.io/VoxLution/", ["scene"]],
+    ["PURE: refining feed-forward 3D reconstruction", "https://funnyguy525.github.io/PURE-Page/", ["reconstruction"]],
+    ["PhysAg3D: physically interactive 3D assets", "https://supra-3d.github.io/PhysAg3D/", ["assets", "physics"]],
+    ["SceneBloom: realistic, diverse rooms for embodied learning", "https://tinaliu0123.github.io/scenebloom/", ["scene"]],
+    ["MAVE: editable 3D blockouts from film shots", "https://yfchang-cv.github.io/MAVE/", ["blockout", "film"]],
+    ["ReLift: dense 3D tracking as lifted trajectory repair", "https://relift3d.github.io/", ["tracking"]],
+    ["Depth Pro 2 (Apple)", "https://apple-aiml-research.github.io/ml-depth-pro-2/", ["depth"]],
+    ["nvidia/simready-assets (HF dataset)", "https://huggingface.co/datasets/nvidia/simready-assets", ["dataset"]],
+  ]},
+  { id: "video", name: "Video Generation / Editing", desc: "Text/image-to-video, few-step video, avatars, video super-resolution, matting.", items: [
+    ["Open-H3-Regenerate-2K: high-res video refinement (NVIDIA Sana)", "https://nvlabs.github.io/Sana/Open-H3-Regenerate-2K/", ["refinement", "2K"], "Was open in 2 tabs"],
+    ["MPEG-Diffusion: mixed-resolution video generation", "https://dennismenn.github.io/mpeg-diffusion/", ["research"]],
+    ["pi-H3: video generation in 2–4 steps without a VAE decoder", "https://hanshengchen.com/blog/pi-h3/", ["few-step"]],
+    ["Back to Pixels (PixVid): latent video diffusion into pixel space", "https://chenshuo20.github.io/PixVid/", ["research"]],
+    ["FastFrames: video generation at interactive latency (Apple)", "https://apple-aiml-research.github.io/ml-fastframes/", ["real-time"]],
+    ["FastVideo FastH3 Omni: real-time Ref2VA on NVIDIA GPUs (Hao AI Lab)", "https://haoailab.com/blogs/fastvideo-omniref-update/", ["real-time", "open"]],
+    ["FastVideo Dreamverse Harness: local-first AI filmmaking (Hao AI Lab)", "https://haoailab.com/blogs/dreamverse-harness/", ["local", "filmmaking"]],
+    ["MovieRoll: rolling out long-form videos (Tencent Hunyuan)", "https://tencent-hunyuan.github.io/MovieRoll/", ["long-form"]],
+    ["SenseNova-6.8-Code2Video: code-driven video creation (GitHub)", "https://github.com/OpenSenseNova/SenseNova-6.8-Code2Video", ["code-to-video", "open"]],
+    ["LongCat-Video-Avatar 1.6", "https://meigen-ai.github.io/LongCat-Video-Avatar-1.6-Page/", ["avatar"]],
+    ["LongCat-Video-Avatar 1.6: base_model_int8 weights (HF)", "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6/tree/main/base_model_int8", ["avatar", "int8 weights"]],
+    ["RelayVSR: efficient real-world video super-resolution", "https://kopperx.github.io/RelayVSR/", ["super-res"]],
+    ["Kandinsky 6.0 Video SR (GitHub)", "https://github.com/kandinskylab/kandinsky-video-sr", ["super-res"]],
+    ["MatAnyone-E: video matting", "https://shuyun-wang.github.io/projects/MatAnyone-E/", ["matting"]],
+  ]},
+  { id: "mm", name: "Multimodal LLMs (VLM / Omni / OCR)", desc: "Models that take images, video or audio alongside text.", items: [
+    ["Tencent WeMM-Video: omni-modal foundation models (GitHub)", "https://github.com/Tencent/WeMM-Video", ["omni", "video"]],
+    ["WeVisOne-VL: unified visual perception, objects to pixels (Tencent)", "https://tencent.github.io/WeVisOne-VL/", ["VLM"]],
+    ["tencent/OmniEVIE-4B (HF)", "https://huggingface.co/tencent/OmniEVIE-4B", ["omni", "4B"]],
+    ["Mirage: VLM + OCR + detection + segmentation in 22 MB (Cactus)", "https://cactuscompute.com/blog/mirage", ["VLM", "on-device"]],
+    ["baidu/Unlimited-OCR: one-shot long-horizon parsing (GitHub)", "https://github.com/baidu/Unlimited-OCR", ["OCR"]],
+  ]},
+  { id: "moe", name: "MoE Models", desc: "Mixture-of-experts models. Items marked MoE? are a guess from the model family.", items: [
+    ["Clover-35B-A3B-Preview (DiffuSpace)", "https://diffuspace.ai/blog/clover-35b/", ["MoE", "35B-A3B", "diffusion LM"]],
+    ["Ling 3.2 Flash (Ant Ling docs)", "https://developer.ant-ling.com/en/docs/models/ling/#ling-32-flash", ["MoE?", "LLM"]],
+    ["inclusionAI/Ling-3.2-air (HF)", "https://huggingface.co/inclusionAI/Ling-3.2-air", ["MoE?", "LLM"]],
+    ["Introducing ERNIE 5.5 Flash Preview (Baidu)", "https://ernie.baidu.com/release/ernie-5-5-flash-preview/", ["MoE?", "omni"], "Was open in 2 tabs"],
+    ["ERNIE 5.5 Flash Base (Baidu)", "https://ernie.baidu.com/release/ernie-5-5-flash-base/", ["MoE?", "base"]],
+    ["NVIDIA Nemotron-3.5-Transcribe-30B-A4B", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B", ["MoE", "30B-A4B", "ASR"], "Also listed under TTS / Voice / Speech"],
+  ]},
+  { id: "llm", name: "LLMs (Text / General)", desc: "Language models where the title doesn't show multimodal or MoE.", items: [
+    ["Ripple-65B Preview: frontier open-weight model (Ricursive)", "https://www.ricursive.com/ripple", ["65B", "open-weight"]],
+    ["Introducing Inkling 2 Small (Thinking Machines Lab)", "https://thinkingmachines.ai/news/inkling-2-small/", ["LLM"]],
+    ["Introducing Inkling 2 Mini (Thinking Machines Lab)", "https://thinkingmachines.ai/news/inkling-2-mini/", ["LLM"]],
+    ["Nanbeige/Nanbeige4.3-33B (HF)", "https://huggingface.co/Nanbeige/Nanbeige4.3-33B", ["33B"]],
+    ["maxwell-model/Maxwell-V1-Flash (HF)", "https://huggingface.co/maxwell-model/Maxwell-V1-Flash", ["LLM"]],
+    ["MemTensor/MemT-1.0-Nano (HF)", "https://huggingface.co/MemTensor/MemT-1.0-Nano", ["memory", "nano"]],
+    ["SenseNova-Loop (GitHub)", "https://github.com/OpenSenseNova/SenseNova-Loop", ["looped", "open"]],
+    ["SenseNova Loop-9B official release (SenseTime)", "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435", ["9B"]],
+    ["书生 S2.1 Flash (InternLM Sage)", "https://internlm.github.io/Sage-S2.1-Flash/", ["LLM"]],
+    ["Tencent Hy4 research", "https://hy.tencent.ai/research/hy4", ["LLM"], "Title is only \"Tencent Hy\"; check what Hy4 is"],
+    ["HuggingFaceBio/Carbon-X (HF)", "https://huggingface.co/HuggingFaceBio/Carbon-X", ["bio"]],
+    ["Inworld: one API for every LLM", "https://inworld.ai/models", ["API platform"]],
+    ["Sparks of weight-space programming: LLMs read & write NN weights", "https://rikiyat.github.io/blog/weight-space-programming/", ["research"]],
+  ]},
+  { id: "translate", name: "Translation", desc: "Machine translation and simultaneous translation.", items: [
+    ["Tencent-Hunyuan/Hy-MT3 (GitHub)", "https://github.com/Tencent-Hunyuan/Hy-MT3", ["MT"]],
+    ["Tencent-Hunyuan/Hy-SimulMT (GitHub)", "https://github.com/Tencent-Hunyuan/Hy-SimulMT", ["simultaneous MT"]],
+  ]},
+  { id: "world", name: "World Models / Interactive", desc: "Action-conditioned and interactive world simulation.", items: [
+    ["Hy-Nomas: interactive world modeling (Tencent)", "https://hy-nomas.hy.tencent.com/", ["interactive"]],
+    ["JST-2: Viggle's physics-native world model for 3D worlds", "https://viggle.ai/jst2", ["3D", "physics"]],
+    ["IFM/PAN2 (HF)", "https://huggingface.co/IFM/PAN2", ["world model"]],
+    ["Mundo: customized world model", "https://mundo-world-model.github.io/", ["research"]],
+    ["UniAction: unified action conditioning for world models", "https://uniaction.github.io/", ["research"]],
+    ["DreamX: video diffusion model as a universal latent action learner", "https://cvlab-kaist.github.io/DreamX/", ["latent actions"]],
+    ["Duo: a reciprocal world model for full-duplex interaction", "https://duo-v1.github.io/", ["full-duplex"]],
+    ["ABot-World: reliable physical intelligence via scaling (GitHub)", "https://github.com/amap-cvlab/ABot-World", ["physical AI"]],
+  ]},
+  { id: "motion", name: "Motion / Body / Avatar Animation", desc: "Human motion generation, motion capture and body estimation.", items: [
+    ["MotionBricks: real-time motions with modular latent generative model (NVIDIA)", "https://nvlabs.github.io/motionbricks/", ["real-time"]],
+    ["Möbius: unified motion-language model", "https://jiazhishu.github.io/mobius/", ["motion + language"]],
+    ["FlowHMR: physically plausible motion capture from video", "https://flowhmr.github.io/", ["mocap"]],
+    ["FAB: fast and accurate body estimation", "https://www.jinkuncao.com/FAB/", ["body"]],
+  ]},
+  { id: "agents", name: "Agents", desc: "Agent frameworks and agent models.", items: [
+    ["HKUDS/AutoSwarm: unify all your agents (GitHub)", "https://github.com/HKUDS/AutoSwarm", ["multi-agent"]],
+    ["Gamer: a generalist game agent (miHoYo)", "https://mihoyo-gamer.github.io/", ["games"]],
+    ["ZETA: zeroth embodied task agent (OpenMOSS)", "https://openmoss.ai/MOSS-ZETA/", ["embodied"]],
+    ["StreamVibe: proactive video agents for evolving user intent", "https://stream-vibe.github.io/", ["video agents"]],
+  ]},
+  { id: "unsorted", name: "Needs a Look (unclear from title)", desc: "The tab title didn't say what kind of model this is.", items: [
+    ["Iris-Z (Speridlabs)", "https://speridlabs.com/research/iris-z", ["?"], "You also had a search open for \"iris model\""],
+    ["Idol (Speridlabs)", "https://speridlabs.com/research/idol", ["?"]],
+    ["Jeveration: System One models now generate", "https://carol-lyh.github.io/Jeveration/", ["?"]],
+    ["GrootTeam (Groot): models (HF)", "https://huggingface.co/GrootTeam/models", ["HF org"]],
+  ]},
+  { id: "other", name: "Other Open Tabs (not POCs)", desc: "Local apps, searches and general pages. Kept for reference.", items: [
+    ["Haru (local demo)", "http://localhost:8998/", ["local"]],
+    ["Kinoa Studio (local)", "http://localhost:5173/projects/p_qb2vrTKRKKMuEDpP/shots", ["local"]],
+    ["VAIGEngine (local)", "http://127.0.0.1:8288/#/jobs", ["local"]],
+    ["Brave Search: iris model", "https://search.brave.com/search?q=iris+model&source=desktop", ["search"]],
+    ["Brave Search: energy based models for high quality synthesis", "https://search.brave.com/search?q=energy+based+models+for+high+quality+synthesis&source=web", ["search"]],
+    ["YouTube", "https://www.youtube.com/", ["video"]],
+    ["AI Search: YouTube channel", "https://www.youtube.com/@theAIsearch/videos", ["video"]],
+    ["Savukku Media video (YouTube)", "https://www.youtube.com/watch?v=xX5B9H9Qlz8", ["video"]],
+    ["Content Rewards: clipping & UGC campaign platform", "https://contentrewards.com/", ["web"]],
+    ["Brave Help Center", "https://support.brave.app/hc/en-us", ["web"]],
+  ]},
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const main = document.getElementById("main"), nav = document.getElementById("nav");
+nav.insertAdjacentHTML("beforeend", `<a href="#rtx5080" style="font-weight:600">RTX 5080 shortlist<b>11</b></a>`);
+
+for (const g of GROUPS) {
+  const sec = document.createElement("section");
+  sec.id = g.id;
+  sec.innerHTML = `<h2>${esc(g.name)} <span class="count">${g.items.length}</span><span class="spacer"></span>
+    <button data-copy="${g.id}">Copy URLs</button></h2>
+    <p class="desc">${esc(g.desc)}</p>
+    <ul>${g.items.map(([t, u, tags = [], note]) => `
+      <li data-search="${esc((t + " " + u + " " + tags.join(" ")).toLowerCase())}">
+        <a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>
+        <span class="tags">${tags.map(x => `<span class="tag${x.startsWith("MoE") ? " moe" : ""}">${esc(x)}</span>`).join("")}</span>
+        <span class="u">${esc(u)}</span>
+        ${note ? `<span class="note">${esc(note)}</span>` : ""}
+      </li>`).join("")}</ul>`;
+  main.appendChild(sec);
+  nav.insertAdjacentHTML("beforeend", `<a href="#${g.id}">${esc(g.name.split(" (")[0])}<b>${g.items.length}</b></a>`);
+}
+
+const poc = GROUPS.filter(g => g.id !== "other");
+const uniq = new Set(poc.flatMap(g => g.items.map(i => i[1])));
+document.getElementById("summary").textContent =
+  `${uniq.size} unique POC links in ${poc.length} groups, plus ${GROUPS.at(-1).items.length} other open tabs.`;
+
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = Object.assign(document.createElement("textarea"), { value: text }); document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  const old = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = old, 1200);
+}
+main.addEventListener("click", e => {
+  const id = e.target.dataset?.copy; if (!id) return;
+  copy(GROUPS.find(g => g.id === id).items.map(i => i[1]).join("\n"), e.target);
+});
+document.getElementById("copyAll").addEventListener("click", e =>
+  copy(poc.map(g => `## ${g.name}\n` + g.items.map(i => i[1]).join("\n")).join("\n\n"), e.target));
+
+document.getElementById("q").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  for (const sec of main.children) {
+    let shown = 0;
+    for (const li of sec.querySelectorAll("li")) {
+      const hit = !q || li.dataset.search.includes(q);
+      li.classList.toggle("hidden", !hit); shown += hit;
+    }
+    sec.classList.toggle("hidden", shown === 0);
+  }
+});
+</script>
+</body>
+</html>
